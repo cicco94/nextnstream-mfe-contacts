@@ -1,0 +1,59 @@
+<h1>✉️ Contacts</h1>
+<p class="intro">Let's talk: about NextNStream, the technology behind it, or a job opportunity.</p>
+
+<div class="grid">
+  @for (contact of contacts; track contact.label) {
+    <article class="card">
+      <span class="icon">{{ contact.icon }}</span>
+      <div class="text">
+        <h2>{{ contact.label }}</h2>
+        <a
+          [href]="contact.href"
+          [attr.target]="isExternal(contact) ? '_blank' : null"
+          [attr.rel]="isExternal(contact) ? 'noopener' : null"
+          >{{ contact.value }}</a
+        >
+      </div>
+      <button type="button" (click)="copy(contact)" [attr.aria-label]="'Copy ' + contact.label">
+        {{ copied() === contact.label ? 'Copied!' : 'Copy' }}
+      </button>
+    </article>
+  }
+</div>
+
+<section class="coffee">
+  <h2 class="coffee-title">☕ Buy me a coffee</h2>
+  <p class="coffee-intro">
+    Enjoyed NextNStream? Buy me a coffee ☕ with PayPal, Revolut or a bank transfer: {{ coffee.amount }} is plenty, and it helps keep the platform growing.
+  </p>
+
+  <div class="coffee-options">
+    <a class="coffee-paypal" [href]="coffee.paypal.url" target="_blank" rel="noopener">
+      <span class="coffee-brand">PayPal</span>
+      <span class="coffee-action">Send {{ coffee.amount }} with PayPal →</span>
+      <small>{{ coffee.paypal.display }}</small>
+    </a>
+
+    <a class="coffee-revolut" [href]="coffee.revolut.url" target="_blank" rel="noopener">
+      <span class="coffee-brand">Revolut</span>
+      <span class="coffee-action">Pay with Revolut →</span>
+      <small>{{ coffee.revolut.display }} · suggested {{ coffee.amount }}, opens the Revolut app or pay by card</small>
+    </a>
+
+    <div class="coffee-bank">
+      <span class="coffee-brand">Bank transfer (IBAN)</span>
+      <dl>
+        <dt>Account holder</dt>
+        <dd>{{ coffee.bankTransfer.holder }}</dd>
+        <dt>IBAN</dt>
+        <dd class="iban">{{ iban }}</dd>
+        <dt>Reference</dt>
+        <dd>{{ coffee.bankTransfer.reference }}</dd>
+      </dl>
+      <button type="button" class="copy-iban" (click)="copyText('IBAN', coffee.bankTransfer.iban)">
+        {{ copied() === 'IBAN' ? 'Copied!' : 'Copy IBAN' }}
+      </button>
+      <small>Any SEPA bank transfer from your banking app works ({{ coffee.bankTransfer.bank }} account).</small>
+    </div>
+  </div>
+</section>
