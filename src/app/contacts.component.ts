@@ -1,9 +1,12 @@
 import { Component, signal } from '@angular/core';
+import { NnsButtonComponent, NnsCardComponent, NnsEyebrowComponent, NnsGridComponent } from '@cicco94/nextnstream-ui';
 import { COFFEE, CONTACTS, Contact, formatIban } from './contacts';
 
 /** Main page of the contacts micro-frontend. */
 @Component({
   selector: 'ct-contacts',
+  // card, label, button and grid styles come from the shared design library
+  imports: [NnsGridComponent, NnsCardComponent, NnsEyebrowComponent, NnsButtonComponent],
   templateUrl: './contacts.component.html',
   styleUrl: './contacts.component.css',
 })
